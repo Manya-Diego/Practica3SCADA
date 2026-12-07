@@ -2,23 +2,47 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Practica3SCADA"
-        Title="MainWindow" Height="450" Width="680"
-        WindowStartupLocation="CenterScreen">
-    <Grid Margin="25">
-        <local:BarraVertical x:Name="barra_vertical_1"
-                             HorizontalAlignment="Left" VerticalAlignment="Center"
-                             Width="135" Height="340" Margin="15,0,0,0"/>
+        Title="Ejercicio 2"
+        Width="660" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="#000000">
+    <Border Background="#1B1B1B" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="6" Margin="16" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <local:BarraHorizontal x:Name="barra_horizontal_1"
-                               HorizontalAlignment="Right" VerticalAlignment="Top"
-                               Width="350" Height="105" Margin="0,15,25,0"/>
+            <TextBlock Grid.Row="0" Text="SCADA" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,16"/>
 
-        <local:Cosphi x:Name="cosphi_1"
-                      HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                      Width="210" Height="210" Margin="0,0,95,25"/>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-        <Button x:Name="btn_prueba" Content="Button"
-                HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                Width="75" Height="24"/>
-    </Grid>
+                <local:BarraVertical x:Name="barra_vertical_1" Grid.Column="0"
+                                     Width="130" Height="330" VerticalAlignment="Center"/>
+
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="16"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <local:BarraHorizontal x:Name="barra_horizontal_1" Grid.Row="0" Height="105"/>
+
+                    <Grid Grid.Row="2">
+                        <local:Cosphi x:Name="cosphi_1" Width="195" Height="195"
+                                      HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+
+                        <Button x:Name="btn_prueba" Content="Button" Width="85" Height="32"
+                                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                Background="#FFA31A" Foreground="#000000" FontWeight="Bold" BorderThickness="0"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
 </Window>
