@@ -1,0 +1,16 @@
+﻿<Window x:Class="Practica3SCADA.Ejercicio11"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Practica3SCADA"
+        Title="Ejercicio 11"
+        Width="420" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="#121212">
+    <Border Background="#181818" CornerRadius="8" Margin="16" Padding="20">
+        <StackPanel>
+            <TextBlock Text="Control de Usuario: Reloj" FontSize="15" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="Hora del sistema actualizada con DispatcherTimer" FontSize="12" Foreground="#B3B3B3" Margin="0,2,0,18"/>
+
+            <local:Reloj x:Name="reloj_1" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+        </StackPanel>
+    </Border>
+</Window>
